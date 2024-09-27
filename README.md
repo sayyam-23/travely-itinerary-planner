@@ -12,9 +12,8 @@
 **Why is this project interest to you?**
  I have always been a fanatic for travelling but I have always experienced  trouble when it comes to making an itinerary , and my parents have paid a lot of expenses just to get a perfect itinerary . So this idea spoke out to me which could help the users to get a pinterest worthy itinerary . 
 
- ## TASK 2
 
-  *User Stories*:
+  ## User Stories
  - As a user, I want to be able to search for a location and view a list of popular local attractions, restaurants, and hidden gems.
  - As a user, I want to be able to  add selected attractions and restaurants to my travel itinerary.
  - As a user, I want to be able to view my complete itinerary with details like visit times and personal notes.
