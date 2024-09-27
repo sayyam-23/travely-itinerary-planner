@@ -1,10 +1,23 @@
-# My Personal Project
+# TRAVELY
 
-## A subtitle
+## APPLICATION FEATURES 
+**What will the application do ?**
+ The application will allow users to search for travel destinations and receive a curated set of local attractions, restaurants, and hidden gems. Users can create *personalized travel itineraries* by selecting from the available options and saving their favorite spots.
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+**Who will use it ?**
+- Travel enthusiasts 
+- Tourists 
+- Vloggers and influencers
 
-An example of text with **bold** and *italic* fonts.  
+**Why is this project interest to you?**
+ I have always been a fanatic for travelling but I have always experienced  trouble when it comes to making an itinerary , and my parents have paid a lot of expenses just to get a perfect itinerary . So this idea spoke out to me which could help the users to get a pinterest worthy itinerary . 
+
+ ## TASK 2
+
+  *User Stories*:
+ - As a user, I want to be able to search for a location and view a list of popular local attractions, restaurants, and hidden gems.
+ - As a user, I want to be able to  add selected attractions and restaurants to my travel itinerary.
+ - As a user, I want to be able to view my complete itinerary with details like visit times and personal notes.
+ - As a user, I want to be able to share my travel wishlist with friends or family, so we can plan trips together based on mutual interests.
+ - As a user, I want to be able to receive real-time recommendations while traveling based on my current location.
+ - As a user, I want to be able to give a rating for the tourist attractions and other places I visit.
