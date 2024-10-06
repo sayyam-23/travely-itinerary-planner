@@ -32,78 +32,116 @@ public class TravelItem {
         this.description = description;
         this.favorite = false;
     }
+    // EFFECTS :  return the name of the location
 
     public String getName() {
         return name;
     }
 
+    // REQUIRES: name must not be null or empty.
+    //  MODIFIES: this
+    //  EFFECTS: Sets the name of the location.
     public void setName(String name) {
         this.name = name;
     }
+
+    // EFFECTS :  returns the phone number of the selected location 
 
     public int getPhoneNumber() {
         return phoneNumber;
     }
 
+    //REQUIRES: phoneNumber must be a valid integer.
+    // MODIFIES: this
+    // EFFECTS: Sets the phone number of the location.
     public void setPhoneNumber(int phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
+    // EFFECTS : returns if the tickets are required for the address or not 
 
     public boolean getTickets() {
         return tickets;
     }
+   // MODIFIES: this
+   //  EFFECTS: Sets whether tickets are required for the location.
 
     public void setTickets(boolean tickets) {
         this.tickets = tickets;
     }
+    // EFFECTS : returns the address location 
 
     public String getAddress() {
         return address;
     }
 
+    //REQUIRES: address must not be null or empty.
+    // MODIFIES: this
+    // EFFECTS: Sets the address of the location.
+
     public void setAddress(String address) {
         this.address = address;
     }
+    // EFFECTS : returns the rating of the location 
 
     public double getRating() {
         return rating;
     }
+   // REQUIRES: rating must be between 0 and 5.
+   // MODIFIES: this
+   // EFFECTS: Sets the rating of the location.
 
     public void setRating(double rating) {
         this.rating = rating;
     }
+    // EFFECTS : returns the price of the location 
 
     public double getPrice() {
         return price;
     }
+    // REQUIRES: price must be > 0 
+    //   MODIFIES: this
+    //   EFFECTS: Sets the price of the location.
 
     public void setPrice(double price) {
         this.price = price;
     }
+    // EFFECTS : returns the list of reviews for the specific location
 
     public ArrayList<String> getReviews() {
         return reviews;
     }
 
+     // MODIFIES: this
+    //  EFFECTS: Sets the list of reviews for the location.
     public void setReviews(ArrayList<String> reviews) {
         this.reviews = reviews;
     }
+    // EFFECTS : lets you add reviews about your experience of that location 
 
     public void addReview(String review) {
         this.reviews.add(review);
     }
+    // EFFECTS : returns the description of the place 
 
     public String getDescription() {
         return description;
     }
+    //REQUIRES: description must not be null.
+    // MODIFIES: this
+    // EFFECTS: Sets the description of the location.
 
     public void setDescription(String description) {
         this.description = description;
     }
+// EFFECTS : gives the favourite status to the travelitem 
 
     public boolean isFavorite() {
         return favorite;
     }
+
+
+//  MODIFIES: this
+//  EFFECTS : Sets whether the travel item is marked as a favorite.
 
     public void setFavorite(boolean favorite) {
         this.favorite = favorite;
