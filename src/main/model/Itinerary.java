@@ -6,39 +6,39 @@ public class Itinerary {
     private ArrayList<TravelItem> travelItems;
 
     // Constructor
-    public Itinerary()  {
+    public Itinerary() {
         this.travelItems = new ArrayList<>();
     }
 
-    
-     //MODIFIES: this
-     //EFFECTS: Adds a new TravelItem to the travel list.
-     
+    // REQUIRES: item must not be null.
+    // MODIFIES: this
+    // EFFECTS: Adds the specified travel item to the itinerary.
     public void addTravelItem(TravelItem item) {
-        this.travelItems.add(item);
+
     }
 
-    
-     // REQUIRES: The travel item exists in the list.
-     // MODIFIES: this
-     // EFFECTS: Removes the specified TravelItem from the list.
+    // REQUIRES: item must not be null.
+    // MODIFIES: this
+    // EFFECTS: Removes the specified travel item from the itinerary
     public void removeTravelItem(TravelItem item) {
-        this.travelItems.remove(item);
+
     }
 
-    
-     //EFFECTS: Displays all travel items in the list.
-    
-    public void displayTravelItems() {
-        for (TravelItem item : travelItems) {
-            System.out.println("Name: " + item.getName());
-            System.out.println("Address: " + item.getAddress());
-            System.out.println("Rating: " + item.getRating());
-            System.out.println("Price: $" + item.getPrice());
-            System.out.println("Favorite: " + (item.isFavorite() ? "Yes" : "No"));
-            System.out.println("Description: " + item.getDescription());
-            System.out.println("------------");
-        }
+    // REQUIRES: item must not be null.
+    // EFFECTS: Returns true if the itinerary contains the specified travel item,
+    // false otherwise.
+    public boolean containsTravelItem(TravelItem item) {
+
+    }
+
+    // EFFECTS: Returns an ArrayList of TravelItem objects contained in the
+    // itinerary.
+    public ArrayList<TravelItem> getTravelItems() {
+
+    }
+
+    // EFFECTS: Returns the number of TravelItem objects in the itinerary.
+    public int size() {
+
     }
 }
-
