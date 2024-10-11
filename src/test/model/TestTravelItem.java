@@ -102,7 +102,7 @@ public class TestTravelItem {
 
     @Test
     public void testGetDescription() {
-        assertEquals("It is one of the 7 wonders of the world",travelItem.getDescription());
+        assertEquals("It is one of the 7 wonders of the world", travelItem.getDescription());
     }
 
     @Test

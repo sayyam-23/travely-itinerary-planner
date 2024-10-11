@@ -16,16 +16,18 @@ public void runBefore() {
         // Create a new TravelList before each test
         travelList = new Itinerary();
 
-        item1 = new TravelItem("Taj Mahal", 915622226431L, true,
+        item1 = new TravelItem("Taj Mahal", 9156222, true,
                 "Dharmapuri, Forest Colony, Tajganj, Agra, Uttar Pradesh 282001, India", 4.8, 500,
                 "It is one of the 7 wonders of the world");
 
-        item2 = new TravelItem("Eiffel Tower", 33144112345L, true,
+        item2 = new TravelItem("Eiffel Tower", 3314411, true,
                 "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
                 4.7, 1000, "The Eiffel Tower is a wrought-iron lattice tower in Paris, France.");
 
     }
+    
     @Test
+
     public void testAddTravelItem() {
         travelList.addTravelItem(item1);
         assertEquals(1, travelList.size());

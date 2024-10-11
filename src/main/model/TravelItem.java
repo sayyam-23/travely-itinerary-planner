@@ -11,7 +11,7 @@ import java.util.ArrayList;
  */
 public class TravelItem {
     private String name;
-    private int phoneNumber;
+    private long phoneNumber;
     private boolean tickets;
     private String address;
     private double rating;
@@ -20,10 +20,10 @@ public class TravelItem {
     private String description;
     private boolean favorite;
 
-    public TravelItem(String name, long l, boolean tickets, String address, 
+    public TravelItem(String name, long phoneNumber, boolean tickets, String address, 
                              double rating, double price, String description) {
         this.name = name;
-        this.phoneNumber = 1;
+        this.phoneNumber = phoneNumber;
         this.tickets = tickets;
         this.address = address;
         this.rating = rating;
@@ -47,7 +47,7 @@ public class TravelItem {
 
     // EFFECTS :  returns the phone number of the selected location 
 
-    public int getPhoneNumber() {
+    public long getPhoneNumber() {
         return phoneNumber;
     }
 
