@@ -14,18 +14,14 @@ public class Itinerary {
     // MODIFIES: this
     // EFFECTS: Adds the specified travel item to the itinerary.
     public void addTravelItem(TravelItem item) {
-        if (item != null) {
-            travelItems.add(item);
-        }
+    travelItems.add(item);
     }
 
     // REQUIRES: item must not be null.
     // MODIFIES: this
     // EFFECTS: Removes the specified travel item from the itinerary
     public void removeTravelItem(TravelItem item) {
-        if (item != null) {
             travelItems.remove(item);
-        }
     }
 
     // REQUIRES: item must not be null.

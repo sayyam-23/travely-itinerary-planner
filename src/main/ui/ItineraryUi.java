@@ -9,9 +9,11 @@ public class ItineraryUi {
     private static Itinerary itinerary = new Itinerary();
     private static Scanner scanner = new Scanner(System.in);
 
-    
+    public ItineraryUi() {
+        start();
+    }
 
-    public void start() {
+    private void start() {
 
         boolean exit = false;
 

@@ -11,8 +11,8 @@ public class ItineraryTest {
     private TravelItem item2;
 
     @BeforeEach
-   
-public void runBefore() {
+
+    public void runBefore() {
         // Create a new TravelList before each test
         travelList = new Itinerary();
 
@@ -25,7 +25,7 @@ public void runBefore() {
                 4.7, 1000, "The Eiffel Tower is a wrought-iron lattice tower in Paris, France.");
 
     }
-    
+
     @Test
 
     public void testAddTravelItem() {
@@ -38,7 +38,7 @@ public void runBefore() {
     public void testRemoveTravelItem() {
         travelList.addTravelItem(item1);
         assertEquals(1, travelList.size());
-        
+
         travelList.removeTravelItem(item1);
         assertEquals(0, travelList.size());
         assertFalse(travelList.containsTravelItem(item1));
@@ -49,6 +49,12 @@ public void runBefore() {
         travelList.addTravelItem(item1);
         assertTrue(travelList.containsTravelItem(item1));
         assertFalse(travelList.containsTravelItem(item2));
+    }
+
+    @Test
+    public void testContainsNullTravelItem() {
+        travelList.addTravelItem(item1);
+        assertFalse(travelList.containsTravelItem(null)); 
     }
 
     @Test
@@ -75,5 +81,13 @@ public void runBefore() {
         travelList.removeTravelItem(item1);
         assertEquals(1, travelList.size());
     }
+
+    @Test
+    public void testClearItinerary() {
+        travelList.addTravelItem(item1);
+        travelList.addTravelItem(item2);
+        travelList.clearItinerary();
+        assertEquals(0, travelList.size());
+        assertTrue(travelList.getTravelItems().isEmpty());
+    }
 }
-   

@@ -1,6 +1,6 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,6 +15,18 @@ public class TestTravelItem {
         travelItem = new TravelItem("Taj Mahal", 915622226, true,
                 "Dharmapuri, Forest Colony, Tajganj, Agra, Uttar Pradesh 282001, India",
                 4.8, 500, "It is one of the 7 wonders of the world");
+    }
+
+    @Test
+    void testConstructor() {
+        assertEquals("Taj Mahal", travelItem.getName());
+        assertEquals(915622226, travelItem.getPhoneNumber());
+        assertEquals(true, travelItem.getTickets());
+        assertEquals("Dharmapuri, Forest Colony, Tajganj, Agra, Uttar Pradesh 282001, India", travelItem.getAddress());
+        assertEquals(4.8, travelItem.getRating());
+        assertEquals(500, travelItem.getPrice());
+        assertEquals("It is one of the 7 wonders of the world", travelItem.getDescription());
+
     }
 
     @Test
@@ -92,6 +104,13 @@ public class TestTravelItem {
     public void testAddReview() {
         travelItem.addReview("Amazing place!");
         assertTrue(travelItem.getReviews().contains("Amazing place!"));
+    }
+
+    @Test
+    public void testSetReview() {
+        ArrayList<String> reviews = new ArrayList<String>();
+        travelItem.setReviews(reviews);
+        assertEquals(reviews, travelItem.getReviews());
     }
 
     @Test
