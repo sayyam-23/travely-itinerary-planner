@@ -20,7 +20,7 @@ public class ItineraryUi {
         while (!exit) {
             printMainMenu();
             int choice = scanner.nextInt();
-            scanner.nextLine();  // Consume newline
+            scanner.nextLine(); // Consume newline
             exit = handleUserChoice(choice);
         }
     }
@@ -37,6 +37,9 @@ public class ItineraryUi {
                 viewItinerary();
                 break;
             case 4:
+                clearItinerary();
+                return true;
+            case 5:
                 System.out.println("Exiting the application.");
                 return true;
             default:
@@ -52,7 +55,8 @@ public class ItineraryUi {
         System.out.println("1. Add Travel Item");
         System.out.println("2. Remove Travel Item");
         System.out.println("3. View Itinerary");
-        System.out.println("4. Exit");
+        System.out.println("4. Clear Itinerary");
+        System.out.println("5. Exit");
         System.out.print("Please enter your choice: ");
     }
 
@@ -126,7 +130,20 @@ public class ItineraryUi {
         for (int i = 0; i < itinerary.size(); i++) {
             TravelItem item = itinerary.getTravelItems().get(i);
             System.out.println((i + 1) + ". " + item.getName() + " - " + item.getDescription() + ", Rating: "
-                    + item.getRating() + ", Price: " + item.getPrice());
+                    + item.getRating() + ", Price: " + item.getPrice() + " Address" + item.getAddress());
+        }
+    }
+
+    
+    private static void clearItinerary() {
+        System.out.println("\nAre you sure you want to clear the entire itinerary? (yes/no)");
+        String confirmation = scanner.nextLine();
+
+        if (confirmation.equalsIgnoreCase("yes")) {
+            itinerary.clearItinerary();
+            System.out.println("Itinerary cleared successfully.");
+        } else {
+            System.out.println("Clear operation cancelled.");
         }
     }
 }
