@@ -20,6 +20,6 @@
  - As a user, I want to be able to share my travel wishlist with friends or family, so we can plan trips together based on mutual interests.
  - As a user, I want to be able to receive real-time recommendations while traveling based on my current location.
  - As a user, I want to be able to give a rating for the tourist attractions and other places I visit.
-- As a user , I want to able to clear my list all at once.
+ - As a user , I want to able to clear my list all at once.
 - As a user , I want to be able to   save and load the itenerary . 
 - As a user, I want to have the option to load a previously saved travel itinerary from a file, so that I can continue managing my itinerary from where I left off.

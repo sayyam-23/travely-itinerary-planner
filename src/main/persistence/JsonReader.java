@@ -1,19 +1,26 @@
 package persistence;
 
+import model.Itinerary;
 import org.json.JSONObject;
+
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class JsonReader {
-    private String filePath;
+    private String source;
 
-    public JsonReader(String filePath) {
-        this.filePath = filePath;
+    public JsonReader(String source) {
+        this.source = source;
     }
 
-    public Itinerary loadFromFile() throws IOException {
-        String content = new String(Files.readAllBytes(Paths.get(filePath)));
-        JSONObject json = new JSONObject(content);
-        return Itinerary.fromJson(json);  // Convert the JSON back to a TravelItinerary object
+    // EFFECTS: reads the JSON file and converts it back into an Itinerary object
+    public Itinerary read() throws IOException {
+        String content = new String(Files.readAllBytes(Paths.get(source)));
+        JSONObject jsonObject = new JSONObject(content);
+        return Itinerary.fromJson(jsonObject);
     }
 }
+
+
+

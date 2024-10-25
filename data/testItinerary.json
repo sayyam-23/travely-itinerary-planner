@@ -1,0 +1,10 @@
+{"travelItems": [{
+    "phoneNumber": 9156222,
+    "tickets": true,
+    "address": "Agra, India",
+    "price": 500,
+    "name": "Taj Mahal",
+    "rating": 4.8,
+    "description": "7 Wonders",
+    "favorite": false
+}]}

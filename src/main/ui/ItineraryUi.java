@@ -1,19 +1,17 @@
 package ui;
 
+import java.io.IOException;
 import java.util.Scanner;
 import model.Itinerary;
 import model.TravelItem;
-import persistence.JsonWriter;
 import persistence.JsonReader;
-import java.io.IOException;
+import persistence.JsonWriter;
 
 public class ItineraryUi {
 
     private static Itinerary itinerary = new Itinerary();
     private static Scanner scanner = new Scanner(System.in);
-    private static final String JSON_FILE = "./data/itinerary.json"; // File path for JSON
-    private static JsonWriter jsonWriter = new JsonWriter(JSON_FILE);
-    private static JsonReader jsonReader = new JsonReader(JSON_FILE);
+    private static final String FILE_PATH = "./data/itinerary.json";
 
     public ItineraryUi() {
         start();
@@ -43,20 +41,19 @@ public class ItineraryUi {
                 viewItinerary();
                 break;
             case 4:
-                clearItinerary();
-                return true;
-            case 5:
                 saveItinerary();
                 break;
-            case 6:
+            case 5:
                 loadItinerary();
+                break;
+            case 6:
+                clearItinerary();
                 break;
             case 7:
                 System.out.println("Exiting the application.");
                 return true;
             default:
-                System.out.println("Invalid choice. Please select again.");
-                break;
+                System.out.println("Invalid choice. Please try again.");
         }
         return false;
     }
@@ -67,9 +64,9 @@ public class ItineraryUi {
         System.out.println("1. Add Travel Item");
         System.out.println("2. Remove Travel Item");
         System.out.println("3. View Itinerary");
-        System.out.println("4. Clear Itinerary");
-        System.out.println("5. Save Itinerary");
-        System.out.println("6. Load Itinerary");
+        System.out.println("4. Save Itinerary");
+        System.out.println("5. Load Itinerary");
+        System.out.println("6. Clear Itinerary");
         System.out.println("7. Exit");
         System.out.print("Please enter your choice: ");
     }
@@ -160,22 +157,20 @@ public class ItineraryUi {
         }
     }
 
-    private static void saveItinerary() {
-        try {
-            jsonWriter.save(itinerary);
-            System.out.println("Itinerary saved successfully.");
-        } catch (IOException e) {
-            System.out.println("Error saving itinerary: " + e.getMessage());
-        }
+    private void saveItinerary() {
+        JsonWriter writer = new JsonWriter(FILE_PATH);
+        writer.write(itinerary); // itinerary is the instance of Itinerary class
+        System.out.println("\nItinerary saved successfully.");
     }
 
-    // Load the itinerary from a JSON file
-    private static void loadItinerary() {
+    private void loadItinerary() {
+        JsonReader reader = new JsonReader(FILE_PATH);
         try {
-            itinerary = jsonReader.load();
-            System.out.println("Itinerary loaded successfully.");
+            itinerary = reader.read();
+            System.out.println("\nItinerary loaded successfully.");
         } catch (IOException e) {
             System.out.println("Error loading itinerary: " + e.getMessage());
         }
     }
+
 }

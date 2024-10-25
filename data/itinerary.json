@@ -1,0 +1,10 @@
+{"travelItems": [{
+    "phoneNumber": 56789,
+    "tickets": true,
+    "address": "agra",
+    "price": 456,
+    "name": "tah",
+    "rating": 4,
+    "description": "amazing",
+    "favorite": false
+}]}

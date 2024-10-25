@@ -1,8 +1,9 @@
 package model;
 
+import java.util.ArrayList;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
-import java.util.ArrayList;
 
 public class Itinerary {
     private ArrayList<TravelItem> travelItems;
@@ -48,34 +49,25 @@ public class Itinerary {
         travelItems.clear();
 
     }
-    
+
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        JSONArray jsonArray = new JSONArray();
-
-        // Loop through each TravelItem and convert to JSON
+        JSONArray jsonItems = new JSONArray();
         for (TravelItem item : travelItems) {
-            jsonArray.put(item.toJson());
+            jsonItems.put(item.toJson());
         }
-
-        json.put("travelItems", jsonArray); // Add the array of travelItems to the JSONObject
+        json.put("travelItems", jsonItems);
         return json;
     }
 
-    // MODIFIES: this
-    // EFFECTS: Loads an Itinerary object from a JSONObject.
     public static Itinerary fromJson(JSONObject json) {
         Itinerary itinerary = new Itinerary();
-        JSONArray jsonArray = json.getJSONArray("travelItems");
-
-        // Loop through each JSONObject in the array and convert back to TravelItem
-        for (int i = 0; i < jsonArray.length(); i++) {
-            JSONObject jsonItem = jsonArray.getJSONObject(i);
-            TravelItem item = TravelItem.fromJson(jsonItem); // Assuming TravelItem has a fromJson method
+        JSONArray jsonItems = json.getJSONArray("travelItems");
+        for (int i = 0; i < jsonItems.length(); i++) {
+            JSONObject jsonItem = jsonItems.getJSONObject(i);
+            TravelItem item = TravelItem.fromJson(jsonItem);
             itinerary.addTravelItem(item);
         }
-
         return itinerary;
     }
 }
-
