@@ -3,11 +3,17 @@ package ui;
 import java.util.Scanner;
 import model.Itinerary;
 import model.TravelItem;
+import persistence.JsonWriter;
+import persistence.JsonReader;
+import java.io.IOException;
 
 public class ItineraryUi {
 
     private static Itinerary itinerary = new Itinerary();
     private static Scanner scanner = new Scanner(System.in);
+    private static final String JSON_FILE = "./data/itinerary.json"; // File path for JSON
+    private static JsonWriter jsonWriter = new JsonWriter(JSON_FILE);
+    private static JsonReader jsonReader = new JsonReader(JSON_FILE);
 
     public ItineraryUi() {
         start();
@@ -40,6 +46,12 @@ public class ItineraryUi {
                 clearItinerary();
                 return true;
             case 5:
+                saveItinerary();
+                break;
+            case 6:
+                loadItinerary();
+                break;
+            case 7:
                 System.out.println("Exiting the application.");
                 return true;
             default:
@@ -56,7 +68,9 @@ public class ItineraryUi {
         System.out.println("2. Remove Travel Item");
         System.out.println("3. View Itinerary");
         System.out.println("4. Clear Itinerary");
-        System.out.println("5. Exit");
+        System.out.println("5. Save Itinerary");
+        System.out.println("6. Load Itinerary");
+        System.out.println("7. Exit");
         System.out.print("Please enter your choice: ");
     }
 
@@ -134,7 +148,6 @@ public class ItineraryUi {
         }
     }
 
-    
     private static void clearItinerary() {
         System.out.println("\nAre you sure you want to clear the entire itinerary? (yes/no)");
         String confirmation = scanner.nextLine();
@@ -144,6 +157,25 @@ public class ItineraryUi {
             System.out.println("Itinerary cleared successfully.");
         } else {
             System.out.println("Clear operation cancelled.");
+        }
+    }
+
+    private static void saveItinerary() {
+        try {
+            jsonWriter.save(itinerary);
+            System.out.println("Itinerary saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Error saving itinerary: " + e.getMessage());
+        }
+    }
+
+    // Load the itinerary from a JSON file
+    private static void loadItinerary() {
+        try {
+            itinerary = jsonReader.load();
+            System.out.println("Itinerary loaded successfully.");
+        } catch (IOException e) {
+            System.out.println("Error loading itinerary: " + e.getMessage());
         }
     }
 }

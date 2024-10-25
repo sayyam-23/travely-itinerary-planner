@@ -2,6 +2,9 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 /**
  * Represents an item in the travel wishlist, which can be a location,
  * a restaurant, tourist spot, etc.
@@ -37,6 +40,52 @@ public class TravelItem {
     public String getName() {
         return name;
     }
+
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("phoneNumber", phoneNumber);
+        json.put("tickets", tickets);
+        json.put("address", address);
+        json.put("rating", rating);
+        json.put("price", price);
+        json.put("description", description);
+        json.put("favorite", favorite);
+        
+        
+        JSONArray reviewsJsonArray = new JSONArray();
+        for (String review : reviews) {
+            reviewsJsonArray.put(review);
+        }
+        json.put("reviews", reviewsJsonArray);
+        
+        return json;
+    }
+
+    public static TravelItem fromJson(JSONObject json) {
+        String name = json.getString("name");
+        long phoneNumber = json.getLong("phoneNumber");
+        boolean tickets = json.getBoolean("tickets");
+        String address = json.getString("address");
+        double rating = json.getDouble("rating");
+        double price = json.getDouble("price");
+        String description = json.getString("description");
+        boolean favorite = json.getBoolean("favorite");
+
+        TravelItem travelItem = new TravelItem(name, phoneNumber, tickets, address, rating, price, description);
+        travelItem.setFavorite(favorite);
+
+        JSONArray reviewsJsonArray = json.getJSONArray("reviews");
+        ArrayList<String> reviews = new ArrayList<>();
+        for (int i = 0; i < reviewsJsonArray.length(); i++) {
+            reviews.add(reviewsJsonArray.getString(i));
+        }
+        travelItem.setReviews(reviews);
+        
+        return travelItem;
+    }
+
+
 
     // REQUIRES: name must not be null or empty.
     //  MODIFIES: this
