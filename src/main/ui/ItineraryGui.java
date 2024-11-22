@@ -7,14 +7,19 @@ import model.Itinerary;
 import model.TravelItem;
 import persistence.JsonReader;
 import persistence.JsonWriter;
-import java.util.stream.Collectors;
 
 public class ItineraryGui extends JFrame {
     private Itinerary itinerary;
     private DefaultListModel<String> travelItemsModel;
     private JList<String> travelItemsList;
 
+    private CardLayout cardLayout; // To manage screen transitions
+    private JPanel mainPanel; // Container for all screens
+    private JLabel statusBar;
+
     private static final String FILE_PATH = "./data/itinerary.json";
+    private static final String WELCOME_PAGE = "WelcomePage";
+    private static final String MAIN_APP = "MainApp";
 
     public ItineraryGui() {
         super("Travel Itinerary");
@@ -22,35 +27,77 @@ public class ItineraryGui extends JFrame {
         travelItemsModel = new DefaultListModel<>();
         travelItemsList = new JList<>(travelItemsModel);
 
-        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
-        setLayout(new BorderLayout());
+
+        // Initialize CardLayout and MainPanel
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
+
+        // Add screens to CardLayout
+        mainPanel.add(createWelcomePage(), WELCOME_PAGE);
+        mainPanel.add(createMainAppPanel(), MAIN_APP);
+
+        add(mainPanel);
+        setVisible(true);
+    }
+
+    private JPanel createWelcomePage() {
+        JPanel welcomePanel = new JPanel(new BorderLayout());
+        welcomePanel.setBackground(Color.WHITE);
+
+        // Logo
+        JLabel logoLabel = new JLabel(new ImageIcon("/images/TRAVELLY.jpg")); // Replace with your welcome image path
+        logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        
+        JLabel welcomeLabel = new JLabel("Welcome to Travel Itinerary");
+        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 32));
+        welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        welcomeLabel.setForeground(Color.decode("#2E8B57")); // Dark green
+
+        // Start Button
+        JButton startButton = new JButton("Start");
+        startButton.setFont(new Font("Arial", Font.BOLD, 20));
+        startButton.setBackground(Color.decode("#87CEEB")); // Light blue
+        startButton.setForeground(Color.WHITE);
+        startButton.addActionListener(e -> showMainApp());
+
+        // Add components to the welcome panel
+        welcomePanel.add(logoLabel, BorderLayout.CENTER);
+        welcomePanel.add(welcomeLabel, BorderLayout.NORTH);
+        welcomePanel.add(startButton, BorderLayout.SOUTH);
+
+        return welcomePanel;
+    }
+
+    private JPanel createMainAppPanel() {
+        JPanel appPanel = new JPanel(new BorderLayout());
+
+        // Add Header Panel
+        appPanel.add(createHeaderPanel(), BorderLayout.NORTH);
 
         // Add Menu Bar
         setJMenuBar(createMenuBar());
 
-        // Add Panels
-        add(createMainPanel(), BorderLayout.CENTER);
-        add(createControlPanel(), BorderLayout.SOUTH);
+        // Add Main and Control Panels
+        appPanel.add(createMainPanel(), BorderLayout.CENTER);
+        appPanel.add(createControlPanel(), BorderLayout.SOUTH);
 
-        // Exit Confirmation
-        addWindowListener(new WindowAdapter() {
-            @Override
-            public void windowClosing(WindowEvent e) {
-                confirmExit();
-            }
-        });
+        // Add Status Bar
+        statusBar = new JLabel("Welcome to Travel Itinerary!");
+        appPanel.add(statusBar, BorderLayout.SOUTH);
 
-        // Show Splash Screen
-        showSplashScreen();
+        return appPanel;
+    }
 
-        setVisible(true);
+    private void showMainApp() {
+        cardLayout.show(mainPanel, MAIN_APP); // Switch to the main app
     }
 
     private JMenuBar createMenuBar() {
         JMenuBar menuBar = new JMenuBar();
 
-        // File Menu
         JMenu fileMenu = new JMenu("File");
         JMenuItem saveMenuItem = new JMenuItem("Save");
         JMenuItem loadMenuItem = new JMenuItem("Load");
@@ -65,42 +112,45 @@ public class ItineraryGui extends JFrame {
         fileMenu.addSeparator();
         fileMenu.add(exitMenuItem);
 
-        // Actions Menu
         JMenu actionsMenu = new JMenu("Actions");
         JMenuItem addTravelItemMenuItem = new JMenuItem("Add Travel Item");
+        JMenuItem addReviewMenuItem = new JMenuItem("Add Review");
         JMenuItem filterMenuItem = new JMenuItem("Filter Travel Items");
         JMenuItem searchMenuItem = new JMenuItem("Search Travel Items");
 
         addTravelItemMenuItem.addActionListener(e -> addTravelItem());
+        addReviewMenuItem.addActionListener(e -> addReview());
         filterMenuItem.addActionListener(e -> filterByRating());
         searchMenuItem.addActionListener(e -> searchTravelItem());
 
         actionsMenu.add(addTravelItemMenuItem);
+        actionsMenu.add(addReviewMenuItem);
         actionsMenu.add(filterMenuItem);
         actionsMenu.add(searchMenuItem);
 
-        // Help Menu
-        JMenu helpMenu = new JMenu("Help");
-        JMenuItem aboutMenuItem = new JMenuItem("About");
-        aboutMenuItem.addActionListener(e -> showAboutDialog());
-
-        helpMenu.add(aboutMenuItem);
-
         menuBar.add(fileMenu);
         menuBar.add(actionsMenu);
-        menuBar.add(helpMenu);
 
         return menuBar;
+    }
+
+    private JPanel createHeaderPanel() {
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(Color.decode("#87CEEB"));
+
+        JLabel titleLabel = new JLabel("Travel Itinerary");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        headerPanel.add(titleLabel, BorderLayout.CENTER);
+
+        return headerPanel;
     }
 
     private JPanel createMainPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.add(new JScrollPane(travelItemsList), BorderLayout.CENTER);
-        travelItemsList.addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                displayTravelItemImage(travelItemsList.getSelectedValue());
-            }
-        });
         return panel;
     }
 
@@ -143,22 +193,41 @@ public class ItineraryGui extends JFrame {
                 JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 
         if (result == JOptionPane.OK_OPTION) {
-            String name = nameField.getText();
-            String address = addressField.getText();
-            double rating = Double.parseDouble(ratingField.getText());
-            double price = Double.parseDouble(priceField.getText());
-            boolean tickets = ticketsBox.isSelected();
+            try {
+                String name = nameField.getText();
+                String address = addressField.getText();
+                double rating = Double.parseDouble(ratingField.getText());
+                double price = Double.parseDouble(priceField.getText());
+                boolean tickets = ticketsBox.isSelected();
 
-            TravelItem item = new TravelItem(name, 0, tickets, address, rating, price, "No description");
-            itinerary.addTravelItem(item);
-            travelItemsModel.addElement(name + " - " + address);
+                TravelItem item = new TravelItem(name, 0, tickets, address, rating, price, "No description");
+                itinerary.addTravelItem(item);
+                travelItemsModel.addElement(itemToDisplayString(item));
+                statusBar.setText("Added: " + name);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Invalid input for rating or price.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
-    private void saveItinerary() {
-        JsonWriter writer = new JsonWriter(FILE_PATH);
-        writer.write(itinerary);
-        JOptionPane.showMessageDialog(this, "Itinerary saved!");
+    private void addReview() {
+        String selectedValue = travelItemsList.getSelectedValue();
+        if (selectedValue != null) {
+            TravelItem selectedItem = itinerary.getTravelItems().stream()
+                    .filter(item -> itemToDisplayString(item).equals(selectedValue))
+                    .findFirst()
+                    .orElse(null);
+
+            if (selectedItem != null) {
+                String review = JOptionPane.showInputDialog(this, "Enter your review:");
+                if (review != null && !review.isEmpty()) {
+                    selectedItem.addReview(review);
+                    statusBar.setText("Review added!");
+                }
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "No item selected.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void loadItinerary() {
@@ -167,22 +236,31 @@ public class ItineraryGui extends JFrame {
             itinerary = reader.read();
             travelItemsModel.clear();
             for (TravelItem item : itinerary.getTravelItems()) {
-                travelItemsModel.addElement(item.getName() + " - " + item.getAddress());
+                travelItemsModel.addElement(itemToDisplayString(item));
             }
-            JOptionPane.showMessageDialog(this, "Itinerary loaded!");
+            statusBar.setText("Itinerary loaded!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Failed to load itinerary.");
         }
     }
 
+    private String itemToDisplayString(TravelItem item) {
+        return item.getName() + " | " + item.getAddress() + " | Rating: " + item.getRating() + " | $" + item.getPrice();
+    }
+
     private void filterByRating() {
         String input = JOptionPane.showInputDialog(this, "Enter minimum rating (0-5):");
         if (input != null) {
-            double minRating = Double.parseDouble(input);
-            travelItemsModel.clear();
-            itinerary.getTravelItems().stream()
-                    .filter(item -> item.getRating() >= minRating)
-                    .forEach(item -> travelItemsModel.addElement(item.getName() + " - " + item.getAddress()));
+            try {
+                double minRating = Double.parseDouble(input);
+                travelItemsModel.clear();
+                itinerary.getTravelItems().stream()
+                        .filter(item -> item.getRating() >= minRating)
+                        .forEach(item -> travelItemsModel.addElement(itemToDisplayString(item)));
+                statusBar.setText("Filtered by rating: " + minRating);
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(this, "Invalid rating value.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
@@ -192,13 +270,15 @@ public class ItineraryGui extends JFrame {
             travelItemsModel.clear();
             itinerary.getTravelItems().stream()
                     .filter(item -> item.getName().contains(query) || item.getAddress().contains(query))
-                    .forEach(item -> travelItemsModel.addElement(item.getName() + " - " + item.getAddress()));
+                    .forEach(item -> travelItemsModel.addElement(itemToDisplayString(item)));
+            statusBar.setText("Search completed for: " + query);
         }
     }
 
-    private void showAboutDialog() {
-        JOptionPane.showMessageDialog(this, "Travel Itinerary Application\nVersion 1.0", 
-                "About", JOptionPane.INFORMATION_MESSAGE);
+    private void saveItinerary() {
+        JsonWriter writer = new JsonWriter(FILE_PATH);
+        writer.write(itinerary);
+        statusBar.setText("Itinerary saved!");
     }
 
     private void confirmExit() {
@@ -209,26 +289,6 @@ public class ItineraryGui extends JFrame {
             System.exit(0);
         } else if (choice == JOptionPane.NO_OPTION) {
             System.exit(0);
-        }
-    }
-
-    private void showSplashScreen() {
-        JWindow splash = new JWindow();
-        JLabel splashLabel = new JLabel(new ImageIcon("path_to_splash_image.jpg"));
-        splash.getContentPane().add(splashLabel);
-        splash.setSize(500, 300);
-        splash.setLocationRelativeTo(null);
-        splash.setVisible(true);
-
-        Timer timer = new Timer(3000, e -> splash.dispose());
-        timer.setRepeats(false);
-        timer.start();
-    }
-
-    private void displayTravelItemImage(String selectedValue) {
-        if (selectedValue != null) {
-            JLabel imageLabel = new JLabel(new ImageIcon("path_to_image.jpg"));
-            JOptionPane.showMessageDialog(this, imageLabel, "Travel Item Image", JOptionPane.PLAIN_MESSAGE);
         }
     }
 
