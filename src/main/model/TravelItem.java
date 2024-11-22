@@ -1,7 +1,9 @@
 package model;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * Represents an item in the travel wishlist, which can be a location,
@@ -50,15 +52,28 @@ public class TravelItem {
     }
 
     public static TravelItem fromJson(JSONObject json) {
-        String name = json.getString("name");
-        long phoneNumber = json.getLong("phoneNumber");
-        boolean tickets = json.getBoolean("tickets");
-        String address = json.getString("address");
-        double rating = json.getDouble("rating");
-        double price = json.getDouble("price");
-        String description = json.getString("description");      
-        return new TravelItem(name, phoneNumber, tickets, address, rating, price, description);
+    String name = json.getString("name");
+    long phoneNumber = json.getLong("phoneNumber");
+    boolean tickets = json.getBoolean("tickets");
+    String address = json.getString("address");
+    double rating = json.getDouble("rating");
+    double price = json.getDouble("price");
+    String description = json.getString("description");
+    boolean favorite = json.getBoolean("favorite"); // Handle favorite field
+
+    TravelItem item = new TravelItem(name, phoneNumber, tickets, address, rating, price, description);
+    item.setFavorite(favorite); // Set favorite
+
+    // Handle reviews
+    if (json.has("reviews")) {
+        JSONArray reviewArray = json.getJSONArray("reviews");
+        for (int i = 0; i < reviewArray.length(); i++) {
+            item.addReview(reviewArray.getString(i));
+        }
     }
+
+    return item;
+}
 
 
     // EFFECTS : return the name of the location
@@ -174,4 +189,29 @@ public class TravelItem {
     public void setFavorite(boolean favorite) {
         this.favorite = favorite;
     }
+    @Override
+public boolean equals(Object obj) {
+    if (this == obj) {
+        return true;
+    }
+    if (obj == null || getClass() != obj.getClass()) {
+        return false;
+    }
+    TravelItem that = (TravelItem) obj;
+    return phoneNumber == that.phoneNumber &&
+           tickets == that.tickets &&
+           Double.compare(that.rating, rating) == 0 &&
+           Double.compare(that.price, price) == 0 &&
+           favorite == that.favorite &&
+           name.equals(that.name) &&
+           address.equals(that.address) &&
+           description.equals(that.description) &&
+           reviews.equals(that.reviews);
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(name, phoneNumber, tickets, address, rating, price, reviews, description, favorite);
+}
+
 }
