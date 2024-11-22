@@ -47,7 +47,7 @@ public class ItineraryGui extends JFrame {
         welcomePanel.setBackground(Color.WHITE);
 
         // Logo
-        JLabel logoLabel = new JLabel(new ImageIcon("/images/TRAVELLY.jpg")); // Replace with your welcome image path
+        JLabel logoLabel = new JLabel(new ImageIcon("/Users/sayyamarora/PROJECT CPSC 210 /ProjectStarter/src/main/ui/images/TRAVELLY.jpg")); // Replace with your welcome image path
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         
