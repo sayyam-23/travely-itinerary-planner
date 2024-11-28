@@ -3,6 +3,8 @@ package ui;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+
+import model.EventLog;
 import model.Itinerary;
 import model.TravelItem;
 import persistence.JsonReader;
@@ -26,21 +28,30 @@ public class ItineraryGui extends JFrame {
         itinerary = new Itinerary();
         travelItemsModel = new DefaultListModel<>();
         travelItemsList = new JList<>(travelItemsModel);
-
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE); // Prevent default close behavior
         setSize(800, 600);
-
+    
+        // Add a window listener to handle closing the application
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                handleExit(); // Handle exit logic
+            }
+        });
+    
         // Initialize CardLayout and MainPanel
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-
+    
         // Add screens to CardLayout
         mainPanel.add(createWelcomePage(), WELCOME_PAGE);
         mainPanel.add(createMainAppPanel(), MAIN_APP);
-
+    
         add(mainPanel);
         setVisible(true);
     }
+    
 
     private JPanel createWelcomePage() {
         JPanel welcomePanel = new JPanel(new BorderLayout());
@@ -290,6 +301,29 @@ public class ItineraryGui extends JFrame {
         } else if (choice == JOptionPane.NO_OPTION) {
             System.exit(0);
         }
+    }
+
+    private void printLog() {
+    EventLog log = EventLog.getInstance();
+    for (model.Event event : log) {
+        System.out.println(event.toString());
+    }
+}
+
+    private void handleExit() {
+        int choice = JOptionPane.showConfirmDialog(this,
+                "Do you want to save before exiting?", "Exit Confirmation",
+                JOptionPane.YES_NO_CANCEL_OPTION);
+    
+        if (choice == JOptionPane.YES_OPTION) {
+            saveItinerary(); // Save the itinerary if the user chooses
+            printLog();      // Print all logged events
+            System.exit(0);  // Exit the application
+        } else if (choice == JOptionPane.NO_OPTION) {
+            printLog();      // Just print logs and exit
+            System.exit(0);
+        }
+        // Cancel does nothing
     }
 
     public static void main(String[] args) {

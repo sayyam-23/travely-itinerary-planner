@@ -23,3 +23,10 @@
  - As a user , I want to able to clear my list all at once.
  - As a user , I want to be able to   save and load the itenerary . 
  - As a user, I want to have the option to load a previously saved travel itinerary from a file, so that I can continue managing my itinerary from where I left off.
+
+Phase 4: Task 2
+
+Sample Logged Events:
+- Added TravelItem: Taj Mahal
+- Removed TravelItem: Eiffel Tower
+- Cleared Itinerary

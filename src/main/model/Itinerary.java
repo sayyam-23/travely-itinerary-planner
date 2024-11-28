@@ -18,6 +18,7 @@ public class Itinerary {
     // EFFECTS: Adds the specified travel item to the itinerary.
     public void addTravelItem(TravelItem item) {
         travelItems.add(item);
+        EventLog.getInstance().logEvent(new Event("Added TravelItem: " + item.getName()));
     }
 
     // REQUIRES: item must not be null.
@@ -25,6 +26,7 @@ public class Itinerary {
     // EFFECTS: Removes the specified travel item from the itinerary
     public void removeTravelItem(TravelItem item) {
         travelItems.remove(item);
+        EventLog.getInstance().logEvent(new Event("Removed TravelItem: " + item.getName()));
     }
 
     // REQUIRES: item must not be null.
@@ -47,7 +49,7 @@ public class Itinerary {
 
     public void clearItinerary() {
         travelItems.clear();
-
+        EventLog.getInstance().logEvent(new Event("Cleared all travel items from itinerary."));
     }
 
     public JSONObject toJson() {
