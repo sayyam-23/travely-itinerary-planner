@@ -30,3 +30,9 @@ Sample Logged Events:
 - Added TravelItem: Taj Mahal
 - Removed TravelItem: Eiffel Tower
 - Cleared Itinerary
+
+Phase 4: Task 3
+
+- If given more time, I would refactor the `Itinerary` class to implement  the Observer design pattern.
+- This would decouple the logging logic from the core functionality by allowing `EventLog` to observe `Itinerary`
+and automatically log changes.
