@@ -23,6 +23,8 @@ public class ItineraryGui extends JFrame {
     private static final String WELCOME_PAGE = "WelcomePage";
     private static final String MAIN_APP = "MainApp";
 
+// EFFECTS: Initializes the GUI, sets up components (e.g., main panel, screens),
+//          and configures event handling for window closing.
     public ItineraryGui() {
         super("Travel Itinerary");
         itinerary = new Itinerary();
@@ -32,7 +34,7 @@ public class ItineraryGui extends JFrame {
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE); // Prevent default close behavior
         setSize(800, 600);
     
-        // Add a window listener to handle closing the application
+
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -40,11 +42,11 @@ public class ItineraryGui extends JFrame {
             }
         });
     
-        // Initialize CardLayout and MainPanel
+       
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
     
-        // Add screens to CardLayout
+       
         mainPanel.add(createWelcomePage(), WELCOME_PAGE);
         mainPanel.add(createMainAppPanel(), MAIN_APP);
     
@@ -52,13 +54,14 @@ public class ItineraryGui extends JFrame {
         setVisible(true);
     }
     
-
+// EFFECTS: Creates and returns the welcome screen panel with a logo, a welcome message, 
+//          and a "Start" button. Clicking the "Start" button transitions to the main app screen
     private JPanel createWelcomePage() {
         JPanel welcomePanel = new JPanel(new BorderLayout());
         welcomePanel.setBackground(Color.WHITE);
 
         // Logo
-        JLabel logoLabel = new JLabel(new ImageIcon("/Users/sayyamarora/PROJECT CPSC 210 /ProjectStarter/src/main/ui/images/TRAVELLY.jpg")); // Replace with your welcome image path
+        JLabel logoLabel = new JLabel(new ImageIcon("ProjectStarter/src/main/ui/images/TRAVELLY.jpg")); // Replace with your welcome image path
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         
@@ -181,6 +184,11 @@ public class ItineraryGui extends JFrame {
         return panel;
     }
 
+// REQUIRES: Name, address, rating (0-5), and price fields must contain valid inputs.
+// MODIFIES: this.itinerary, this.travelItemsModel
+// EFFECTS: Prompts the user to enter travel item details via a form dialog.
+//          If inputs are valid, creates a new TravelItem, adds it to the itinerary, 
+//          updates the GUI list model, and logs the event.
     private void addTravelItem() {
         JPanel form = new JPanel(new GridLayout(0, 2));
         JTextField nameField = new JTextField();
@@ -241,6 +249,9 @@ public class ItineraryGui extends JFrame {
         }
     }
 
+// MODIFIES: this.itinerary, this.travelItemsModel
+// EFFECTS: Loads the itinerary from the JSON file at FILE_PATH. Updates the list
+//          of travel items displayed in the GUI. If loading fails, shows an error dialog
     private void loadItinerary() {
         JsonReader reader = new JsonReader(FILE_PATH);
         try {
@@ -259,6 +270,10 @@ public class ItineraryGui extends JFrame {
         return item.getName() + " | " + item.getAddress() + " | Rating: " + item.getRating() + " | $" + item.getPrice();
     }
 
+    // REQUIRES: A valid numeric input (0-5) for the minimum rating.
+// MODIFIES: this.travelItemsModel
+// EFFECTS: Filters the travel items in the list to only show those with a rating
+//          greater than or equal to the specified minimum. Updates the GUI list.
     private void filterByRating() {
         String input = JOptionPane.showInputDialog(this, "Enter minimum rating (0-5):");
         if (input != null) {
@@ -275,6 +290,10 @@ public class ItineraryGui extends JFrame {
         }
     }
 
+    // REQUIRES: A non-empty search query for name or address.
+// MODIFIES: this.travelItemsModel
+// EFFECTS: Filters the travel items in the list to only show those whose name
+//          or address contains the search query. Updates the GUI list.
     private void searchTravelItem() {
         String query = JOptionPane.showInputDialog(this, "Enter name or address:");
         if (query != null) {
@@ -285,6 +304,10 @@ public class ItineraryGui extends JFrame {
             statusBar.setText("Search completed for: " + query);
         }
     }
+
+    // MODIFIES: FILE_PATH (overwrites saved JSON file)
+// EFFECTS: Writes the current state of the itinerary to the JSON file.
+//          Updates the status bar with a confirmation message
 
     private void saveItinerary() {
         JsonWriter writer = new JsonWriter(FILE_PATH);
